@@ -29,23 +29,19 @@ const CastSlider = ({ cast }) => {
     <div className="castSlider-container">
       <h2>Cast</h2>
       <Swiper
-        modules={[Navigation]}
-        slidesPerView={7}
-        spaceBetween={30}
-        breakpoints={normalBreakpoints}
-        onInit={(swiper) => {
-          // Override default navigation to custom buttons
-          swiper.params.navigation.prevEl = prevRef.current;
-          swiper.params.navigation.nextEl = nextRef.current;
-          swiper.navigation.init();
-          swiper.navigation.update();
-        }}
-        navigation={{
-          prevEl: prevRef.current,
-          nextEl: nextRef.current,
-        }}
-      >
-        {cast.map((member) => (
+  modules={[Navigation]}
+  slidesPerView={7}
+  spaceBetween={30}
+  breakpoints={normalBreakpoints}
+  onBeforeInit={(swiper) => {
+    swiper.params.navigation.prevEl = prevRef.current;
+    swiper.params.navigation.nextEl = nextRef.current;
+  }}
+  navigation={{
+    prevEl: prevRef.current,
+    nextEl: nextRef.current,
+  }}
+>        {cast.map((member) => (
           <SwiperSlide key={member.id}>
             <img
               src={
